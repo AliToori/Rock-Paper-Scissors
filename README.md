@@ -51,25 +51,23 @@ RockPaperScissors/
 ---
 
 ## Usage
-1. Clone the repository or use the Replit project:
-   ```bash
-   git clone https://github.com/AliToori/RockPaperScissors.git
-   ```
-2. Ensure all files (`RPS.py`, `main.py`, `test_module.py`, `RPS_game.py`) are in the same directory.
-3. Run the main script to test the `player` function against each bot:
-   ```bash
-   python main.py
-   ```
-   - This runs 1000 games against each bot (Quincy, Abbey, Kris, Mrugesh) with verbose output to show game-by-game results.
-   - To disable verbose output, modify `main.py` to set `verbose=False`.
-4. Run unit tests to verify the win rate (uncomment `test()` in `main.py` or run directly):
-   ```bash
-   python test_module.py
-   ```
-   - Tests check if the `player` function achieves at least a 60% win rate against each bot.
+1. Place epa-sea-level.csv in the same directory as the script.
+2. Run the main script:
+```bash
+python SeaLevelPredictor.py
+```
+3. Install the required dependencies:
+```bash
+pip install -r requirements.txt
+```
+4. Run the main script to generate and display the visualizations:
+```bash
+python main.py
+```
+The script will generate three output files:
+* sea_level_plot.png: Scatter plot with linear regression lines showing sea level rise predictions.
 
 ---
-
 ## Contributing
 Contributions are welcome! Please:
 1. Fork the repository: https://github.com/AliToori/Sea-Level-Predictor.
