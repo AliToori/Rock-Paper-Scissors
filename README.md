@@ -1,16 +1,19 @@
-# Sea Level Predictor
+# Rock Paper Scissors
 
-This project analyzes a dataset of global average sea level change since 1880 using Python with Pandas, Matplotlib, and SciPy. It generates a scatter plot of sea level data, fits linear regression lines to predict sea level rise through 2050, and visualizes the projections based on full historical data and data from 2000 onward.
+This project implements a Rock Paper Scissors game in Python as part of the freeCodeCamp Machine Learning with Python certification. The goal is to create a `player` function in `RPS.py` that competes against four distinct bots (Quincy, Abbey, Kris, and Mrugesh) and achieves at least a 60% win rate against each in 1000-game matches. The strategy adapts to each bot's behavior by analyzing their move patterns and countering them effectively.
 
 ---
 
 ### Project Overview
-The project processes data from epa-sea-level.csv to:
-1. Use Pandas to import the data.
-2. Create a scatter plot using the Year column as the x-axis and the CSIRO Adjusted Sea Level column as the y-axis.
-3. Use the linregress function from scipy.stats to get the slope and y-intercept of the line of best fit over the entire dataset. Plot the line extending through the year 2050 to predict sea level rise.
-4. Plot a second line of best fit using only data from the year 2000 through the most recent year, also extending through 2050 to predict sea level rise if recent trends continue.
-5. Add labels: x-axis as "Year", y-axis as "Sea Level (inches)", and title as "Rise in Sea Level".
+The project processes the opponent's previous move and maintains a history to:
+1. Use the `player` function in `RPS.py` to return a move ("R", "P", or "S") based on the opponent's last move (`prev_play`) and optional history (`opponent_history`).
+2. Implement strategies to counter four bots:
+   - **Quincy**: Repeats a fixed sequence ("R", "P", "P", "S", "R").
+   - **Abbey**: Counters the player's most frequent moves.
+   - **Kris**: Plays the counter to the player's previous move.
+   - **Mrugesh**: Counters the player's most frequent move in the last 10 moves.
+3. Achieve at least a 60% win rate against each bot by detecting patterns and adapting strategies.
+4. Test the `player` function using `main.py` and verify performance with unit tests in `test_module.py`.
 
 ---
 👨‍💻 **Author**: Ali Toori – Full-Stack Python Developer  
@@ -20,7 +23,7 @@ The project processes data from epa-sea-level.csv to:
 
 ---
 
-### [Replit Project Link](https://replit.com/@AliToori/Sea-Level-Predictor)
+### [Replit Project Link](https://replit.com/@AliToori/RPS)
 
 ---
 
