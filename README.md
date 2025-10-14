@@ -38,20 +38,18 @@ The project processes the opponent's previous move and maintains a history to:
 
 ---
 
-
 ## 📂 Project Structure
 ```bash
-SeaLevelPredictor/
-├── SeaLevelPredictor.py       # Core functions for data analysis and visualization
-├── main.py                    # Script to run and test the code
-├── test_module.py             # Unit tests for freeCodeCamp
-├── epa-sea-level.csv          # Dataset containing sea level data
-├── requirements.txt           # Python dependencies (Pandas, Matplotlib, SciPy)
+RockPaperScissors/
+├── RPS.py                     # Core player function with adaptive strategies
+├── main.py                    # Script to test the player against bots
+├── test_module.py             # Unit tests to verify win rates
+├── RPS_game.py                # Game logic and bot implementations (provided by freeCodeCamp)
 └── README.md                  # Project documentation
-
-
 ```
+
 ---
+
 ## Usage
 1. Place epa-sea-level.csv in the same directory as the script.
 2. Run the main script:
