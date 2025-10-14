@@ -23,7 +23,7 @@ The project processes the opponent's previous move and maintains a history to:
 
 ---
 
-### [Replit Project Link](https://replit.com/@AliToori/RPS)
+### [Replit Project Link](https://replit.com/@AliToori/Sea-Level-Predictor)
 
 ---
 
