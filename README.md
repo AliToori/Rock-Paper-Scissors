@@ -30,13 +30,10 @@ The project processes the opponent's previous move and maintains a history to:
 ## 🛠 Tech Stack
 * Language: Python 3.10+
 * Libraries:
-  * Standard Python libraries (`random` for random move selection)
-  * Testing: `unittest` for automated tests
-* Tools:
-  * Replit for development and testing
-  * GitHub for version control
-
-
+  * Pandas for efficient data manipulation and analysis
+  * Matplotlib for creating scatter plots and line visualizations
+  * SciPy (scipy.stats) for linear regression calculations
+  * Testing: unittest for automated tests
 
 ## 📂 Project Structure
 ```bash
