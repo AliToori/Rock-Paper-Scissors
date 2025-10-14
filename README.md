@@ -53,7 +53,7 @@ RockPaperScissors/
 ## Usage
 1. Clone the repository or use the Replit project:
    ```bash
-   git clone https://github.com/AliToori/RockPaperScissors.git
+   git clone https://github.com/AliToori/Rock-Paper-Scissors.git
    ```
 2. Ensure all files (`RPS.py`, `main.py`, `test_module.py`, `RPS_game.py`) are in the same directory.
 3. Run the main script to test the `player` function against each bot:
@@ -72,11 +72,13 @@ RockPaperScissors/
 
 ## Contributing
 Contributions are welcome! Please:
-1. Fork the repository: https://github.com/AliToori/Sea-Level-Predictor.
-2. Create a feature branch (git checkout -b feature-name).
-3. Commit changes (git commit -m "Add feature").
-4. Push to the branch (git push origin feature-name).
+1. Fork the repository: https://github.com/AliToori/Rock-Paper-Scissors.
+2. Create a feature branch (`git checkout -b feature-name`).
+3. Commit changes (`git commit -m "Add feature"`).
+4. Push to the branch (`git push origin feature-name`).
 5. Open a pull request.
+
+**Note**: Do not modify `RPS_game.py`, as it contains the official game logic and bot implementations provided by freeCodeCamp.
 
 ---
 
