@@ -49,7 +49,6 @@ RockPaperScissors/
 ```
 
 ---
-
 ## Usage
 1. Place epa-sea-level.csv in the same directory as the script.
 2. Run the main script:
