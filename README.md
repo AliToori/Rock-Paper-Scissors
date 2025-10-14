@@ -72,7 +72,7 @@ RockPaperScissors/
 
 ## Contributing
 Contributions are welcome! Please:
-1. Fork the repository: https://github.com/AliToori/Rock-PaperScissors.
+1. Fork the repository: https://github.com/AliToori/Rock-Paper-Scissors.
 2. Create a feature branch (`git checkout -b feature-name`).
 3. Commit changes (`git commit -m "Add feature"`).
 4. Push to the branch (`git push origin feature-name`).
