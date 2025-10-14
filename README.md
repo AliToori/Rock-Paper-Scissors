@@ -83,9 +83,9 @@ Contributions are welcome! Please:
 ---
 
 ## 🙏 Acknowledgments
-- Built with Pandas, Matplotlib, and SciPy for data analysis and visualization.
-- Part of the [freeCodeCamp Data Analysis with Python](https://www.freecodecamp.org/learn/data-analysis-with-python) certification.
-- Data Source: Global Average Absolute Sea Level Change, 1880-2014 from the US Environmental Protection Agency using data from CSIRO, 2015; NOAA, 2015.
+- Built as part of the [freeCodeCamp Machine Learning with Python](https://www.freecodecamp.org/learn/machine-learning-with-python) certification.
+- Uses standard Python libraries for strategy implementation and `unittest` for testing.
+- Special thanks to freeCodeCamp for providing the challenge framework and bot implementations.
 
 ## 🆘 Support
 For questions, issues, or feedback:
