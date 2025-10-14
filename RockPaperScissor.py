@@ -1,37 +1,67 @@
-# sea_level_predictor.py
-import pandas as pd
-import matplotlib.pyplot as plt
-from scipy.stats import linregress
+import random
 
-def draw_plot():
-    # Read data from file
-    df = pd.read_csv('epa-sea-level.csv')
+def player(prev_play, opponent_history=[]):
+    # Initialize histories if empty
+    if not opponent_history:
+        opponent_history.clear()
+        player.my_history = []
 
-    # Create scatter plot
-    plt.scatter(df['Year'], df['CSIRO Adjusted Sea Level'], color='blue', label='Data')
+    # Append opponent's previous play to history
+    opponent_history.append(prev_play)
+    my_history = player.my_history
 
-    # Create first line of best fit (using all data)
-    slope, intercept, _, _, _ = linregress(df['Year'], df['CSIRO Adjusted Sea Level'])
-    years_extended = range(df['Year'].min(), 2051)  # Extend to 2050
-    line1 = [slope * year + intercept for year in years_extended]
-    plt.plot(years_extended, line1, color='red', label='Fit (1880 onwards)')
+    # Define counters for each move
+    counter_moves = {"R": "P", "P": "S", "S": "R"}
 
-    # Create second line of best fit (using data from 2000 onwards)
-    recent_data = df[df['Year'] >= 2000]
-    slope_recent, intercept_recent, _, _, _ = linregress(recent_data['Year'], recent_data['CSIRO Adjusted Sea Level'])
-    years_recent = range(2000, 2051)  # Extend to 2050
-    line2 = [slope_recent * year + intercept_recent for year in years_recent]
-    plt.plot(years_recent, line2, color='green', label='Fit (2000 onwards)')
+    # Helper function to get most frequent move in a history slice
+    def most_frequent(history, n=10):
+        if not history:
+            return random.choice(["R", "P", "S"])
+        recent = history[-n:] if len(history) >= n else history
+        counts = {"R": 0, "P": 0, "S": 0}
+        for move in recent:
+            counts[move] += 1
+        max_count = max(counts.values())
+        most_common = [move for move, count in counts.items() if count == max_count]
+        return random.choice(most_common)
 
-    # Add labels and title
-    plt.xlabel('Year')
-    plt.ylabel('Sea Level (inches)')
-    plt.title('Rise in Sea Level')
-    plt.legend()
+    # Default move for the first game or if no pattern is detected
+    guess = random.choice(["R", "P", "S"])
 
-    # Save plot and return figure
-    plt.savefig('sea_level_plot.png')
-    plt.close()
+    # Identify opponent based on move patterns
+    if len(opponent_history) >= 5:
+        # Quincy: Check for repeating sequence R, P, P, S, R
+        quincy_sequence = ["R", "P", "P", "S", "R"]
+        is_quincy = True
+        for i in range(min(len(opponent_history), 5)):
+            if opponent_history[-i-1] != quincy_sequence[-(i % 5 + 1)]:
+                is_quincy = False
+                break
+        if is_quincy:
+            next_quincy = quincy_sequence[len(opponent_history) % 5]
+            guess = counter_moves[next_quincy]
 
-# Call the function to generate the plot
-draw_plot()
+        # Kris: Plays counter to our last move
+        elif prev_play == counter_moves.get(my_history[-1] if my_history else ""):
+            # If we played X last, Kris plays counter(X), so we play counter(counter(X))
+            last_move = my_history[-1] if my_history else random.choice(["R", "P", "S"])
+            kris_counter = counter_moves[last_move]
+            guess = counter_moves[kris_counter]
+
+        # Mrugesh: Plays counter to our most frequent move in last 10
+        elif len(my_history) >= 10:
+            our_most_frequent = most_frequent(my_history, 10)
+            mrugesh_counter = counter_moves[our_most_frequent]
+            # Play counter to Mrugesh's counter
+            guess = counter_moves[mrugesh_counter]
+
+        # Abbey: Tries to counter our patterns, so we mix strategies
+        else:
+            # Play counter to our most frequent move to confuse Abbey
+            our_most_frequent = most_frequent(my_history)
+            guess = counter_moves[our_most_frequent]
+
+    # Store our move
+    my_history.append(guess)
+
+    return guess
