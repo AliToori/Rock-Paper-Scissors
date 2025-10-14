@@ -53,7 +53,7 @@ RockPaperScissors/
 ## Usage
 1. Clone the repository or use the Replit project:
    ```bash
-   git clone https://github.com/AliToori/RockPaperScissors.git
+   git clone https://github.com/AliToori/Rock-PaperScissors.git
    ```
 2. Ensure all files (`RPS.py`, `main.py`, `test_module.py`, `RPS_game.py`) are in the same directory.
 3. Run the main script to test the `player` function against each bot:
