@@ -1,6 +1,6 @@
-# Rock Paper Scissors
+# Sea Level Predictor
 
-This project implements a Rock Paper Scissors game in Python as part of the freeCodeCamp Machine Learning with Python certification. The goal is to create a `player` function in `RPS.py` that competes against four distinct bots (Quincy, Abbey, Kris, and Mrugesh) and achieves at least a 60% win rate against each in 1000-game matches. The strategy adapts to each bot's behavior by analyzing their move patterns and countering them effectively.
+This project analyzes a dataset of global average sea level change since 1880 using Python with Pandas, Matplotlib, and SciPy. It generates a scatter plot of sea level data, fits linear regression lines to predict sea level rise through 2050, and visualizes the projections based on full historical data and data from 2000 onward.
 
 ---
 
