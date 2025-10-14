@@ -36,7 +36,7 @@ The project processes the opponent's previous move and maintains a history to:
   * Replit for development and testing
   * GitHub for version control
 
-
+---
 
 ## 📂 Project Structure
 ```bash
